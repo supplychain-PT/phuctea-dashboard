@@ -303,10 +303,16 @@ tr:last-child td{border-bottom:none}
             <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;font-weight:700;color:#2b6cb0;white-space:nowrap" id="ovDtHtTotal">–</td>
           </tr>
           <tr>
-            <td style="padding:8px 14px;font-weight:700;color:#333;border-bottom:1px solid #e2e8f0;font-size:11px;white-space:nowrap">DT CHUỖI CUNG ỨNG</td>
-            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#1a6b3c;font-weight:600;white-space:nowrap" id="ovDtChuoiPT">–</td>
-            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#6b21a8;font-weight:600;white-space:nowrap" id="ovDtChuoiTH">–</td>
-            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#2b6cb0;font-weight:700;white-space:nowrap" id="ovDtChuoiTotal">–</td>
+            <td style="padding:8px 14px;font-weight:700;color:#333;border-bottom:1px solid #e2e8f0;font-size:11px;white-space:nowrap">DT CHUỖI CUNG ỨNG<div style="font-size:9px;color:#888;font-weight:400;margin-top:2px">DT Tổng</div></td>
+            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#1a6b3c;font-weight:600;white-space:nowrap" id="ovDtChuoiTongPT">–</td>
+            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#6b21a8;font-weight:600;white-space:nowrap" id="ovDtChuoiTongTH">–</td>
+            <td style="padding:8px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#2b6cb0;font-weight:700;white-space:nowrap" id="ovDtChuoiTongTotal">–</td>
+          </tr>
+          <tr style="background:#f8fafc">
+            <td style="padding:6px 14px 6px 22px;color:#333;border-bottom:1px solid #e2e8f0;font-size:11px;white-space:nowrap;font-weight:600">↳ DT Tính KPI<div style="font-size:9px;color:#888;font-weight:400">trừ VD ĐQ, HT</div></td>
+            <td style="padding:6px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#1a6b3c;font-weight:600;white-space:nowrap" id="ovDtChuoiPT">–</td>
+            <td style="padding:6px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#6b21a8;font-weight:600;white-space:nowrap" id="ovDtChuoiTH">–</td>
+            <td style="padding:6px 14px;text-align:right;border-bottom:1px solid #e2e8f0;color:#2b6cb0;font-weight:700;white-space:nowrap" id="ovDtChuoiTotal">–</td>
           </tr>
           <tr style="background:#f8fafc">
             <td style="padding:6px 14px 6px 22px;color:#666;border-bottom:1px solid #e2e8f0;font-size:11px">↳ Tỉ lệ thực tế</td>
@@ -2225,6 +2231,13 @@ function renderKPI(){
 
   // DT Chuỗi Cung Ứng from D_CY (direct month filter, independent of filt brand/store filters)
   const mRows=D_CY.filter(r=>r.thang===_selM);
+  // DT Tổng (gross, bao gồm VD ĐQ + HT)
+  const dtTong_pt=mRows.filter(r=>r.brand==='PHÚC TEA').reduce((s,r)=>s+(r.thanhTien||0),0);
+  const dtTong_th=mRows.filter(r=>r.brand==='THE HOA').reduce((s,r)=>s+(r.thanhTien||0),0);
+  setTx('ovDtChuoiTongPT',dtTong_pt>0?fmtB(dtTong_pt):'–');
+  setTx('ovDtChuoiTongTH',dtTong_th>0?fmtB(dtTong_th):'–');
+  setTx('ovDtChuoiTongTotal',fmtB(dtTong_pt+dtTong_th));
+  // DT Tính KPI (trừ VD ĐQ, HT) — dùng cho tỷ lệ
   const dtBH_pt=mRows.filter(r=>r.brand==='PHÚC TEA'&&!isBHExcluded(r)).reduce((s,r)=>s+(r.thanhTien||0),0);
   const dtBH_th=mRows.filter(r=>r.brand==='THE HOA'&&!isBHExcluded(r)).reduce((s,r)=>s+(r.thanhTien||0),0);
   setTx('ovDtChuoiPT',dtBH_pt>0?fmtB(dtBH_pt):'–');
