@@ -3918,12 +3918,15 @@ function renderBOD(){
     cellLN(`TSLN Q${Math.ceil(lastMonth/3)}`, rTH_Q, tsln_kh_th_q_v, ln_th_q, null) +
     cellLN('TSLN Năm', rTH_Y, tsln_kh_th_y_v, ln_th_y, null);
 
-  // Tỷ lệ DT/HT cells
-  // DT bán hàng = trừ nhóm theo isBHExcluded (VD ĐQ, HT, và 3 combo đặc biệt)
-  const dtBH_d=sumF(rPT_Day.filter(r=>!isBHExcluded(r)),'thanhTien');
-  const dtBH_m=sumF(rPT_Mon.filter(r=>!isBHExcluded(r)),'thanhTien');
-  const tl_d = ht_tt_m&&ht_tt_m>0 ? dtBH_d*daysInMonth/lastDay/ht_tt_m : null; // ước tính
-  const tl_m = ht_tt_m&&ht_tt_m>0 ? dtBH_m/ht_tt_m : null;
+  // Tỷ lệ DT/HT cells — tổng PT+TH
+  // DT BH tổng: dùng lại dtBH_pt_d/m đã tính + TH
+  const dtBH_d=dtBH_pt_d+dtBH_th_d;
+  const dtBH_m=dtBH_pt_m+dtBH_th_m;
+  // DT HT tổng = PT HT (ht_tt_m từ KPI tab) + TH HT (dt_ht_th từ MỤC TIÊU 2026 Kết quả)
+  const ht_th_m=_kpiCache['dt_ht_th_'+lastMonth]||0;
+  const ht_tt_tot=(ht_tt_m||0)+ht_th_m;
+  const tl_d = ht_tt_tot>0 ? dtBH_d*daysInMonth/lastDay/ht_tt_tot : null;
+  const tl_m = ht_tt_tot>0 ? dtBH_m/ht_tt_tot : null;
   // Ghi cache để Tổng quan đọc
   if(ht_tt_m) _kpiCache['ht_tt_'+lastMonth]=ht_tt_m;
   if(tl_m!==null) _kpiCache['tl_tt_'+lastMonth]=tl_m*100;
@@ -3934,8 +3937,8 @@ function renderBOD(){
   document.getElementById('bodHTGrid').innerHTML =
     cell('Tỷ lệ Trong ngày', tl_d, tl_kh_m?tl_kh_m/100:null, true, noHT) +
     cell(`Tỷ lệ T${lastMonth}`, tl_m, tl_kh_m?tl_kh_m/100:null, true, noHT) +
-    `<div class="bod-cell"><div class="bod-cell-label">DT HT T${lastMonth}</div><div class="bod-cell-val">${ht_tt_m?fmtB(ht_tt_m):'–'}</div><div class="bod-cell-target">Nhập trong tab KPI</div></div>` +
-    `<div class="bod-cell"><div class="bod-cell-label">🍵 DT BH Phúc Tea T${lastMonth}</div><div class="bod-cell-val">${fmtB(dtBH_m)}</div><div class="bod-cell-target">Phúc Tea · trừ VD ĐQ · HT</div></div>`;
+    `<div class="bod-cell"><div class="bod-cell-label">DT HT T${lastMonth}</div><div class="bod-cell-val">${ht_tt_tot>0?fmtB(ht_tt_tot):'–'}</div><div class="bod-cell-target">PT+TH · nhập trong tab KPI</div></div>` +
+    `<div class="bod-cell"><div class="bod-cell-label">DT BH Tổng T${lastMonth}</div><div class="bod-cell-val">${fmtB(dtBH_m)}</div><div class="bod-cell-target">PT+TH · trừ VD ĐQ · HT</div></div>`;
 
   // Thu hồi Công nợ
   document.getElementById('bodCNsub').textContent=`Dữ liệu đến ${lastDateStr}`;
