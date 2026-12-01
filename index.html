@@ -2269,7 +2269,7 @@ function renderKPI(){
   // TSLN = LN trước GG / DT Tổng; TH target từ sheet, mặc định 23%
   const tslnKH_pt=_readKH('tsln_kh',_selM);
   const tslnKH_th=_readKH('tsln_kh_th',_selM)??23;
-  const tslnKH_tot=tslnKH_pt!=null?(tslnKH_pt+tslnKH_th)/2:null;
+  const tslnKH_tot=(tslnKH_pt!=null&&(dtTong_pt+dtTong_th)>0)?((tslnKH_pt/100*dtTong_pt+tslnKH_th/100*dtTong_th)/(dtTong_pt+dtTong_th)*100):null;
   const tsln_pt=dtTong_pt>0?ln_pt/dtTong_pt*100:null;
   const tsln_th=dtTong_th>0?ln_th/dtTong_th*100:null;
   const tsln_tot=(dtTong_pt+dtTong_th)>0?(ln_pt+ln_th)/(dtTong_pt+dtTong_th)*100:null;
