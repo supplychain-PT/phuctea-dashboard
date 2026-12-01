@@ -2272,7 +2272,7 @@ function renderKPI(){
   const tslnKH_tot=tslnKH_pt!=null?(tslnKH_pt+tslnKH_th)/2:null;
   const tsln_pt=dtTong_pt>0?ln_pt/dtTong_pt*100:null;
   const tsln_th=dtTong_th>0?ln_th/dtTong_th*100:null;
-  const tsln_tot=(tsln_pt!=null&&tsln_th!=null)?(tsln_pt+tsln_th)/2:null;
+  const tsln_tot=(dtTong_pt+dtTong_th)>0?(ln_pt+ln_th)/(dtTong_pt+dtTong_th)*100:null;
   setTx('ovTslnKhPT',tslnKH_pt!=null?tslnKH_pt.toFixed(1)+'%':'–');
   setTx('ovTslnKhTH',tslnKH_th.toFixed(1)+'%');
   setTx('ovTslnKhTotal',tslnKH_tot!=null?tslnKH_tot.toFixed(1)+'%':'–');
