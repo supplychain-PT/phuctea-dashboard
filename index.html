@@ -2259,19 +2259,19 @@ function renderKPI(){
   _ovDat('ovTlDatTH',tlTT_th,tlKH);
   _ovDat('ovTlDatTotal',tlTT_tot,tlKH);
 
-  // Lợi nhuận
-  const ln_pt=mRows.filter(r=>r.brand==='PHÚC TEA').reduce((s,r)=>s+(r.lnThuc||0),0);
-  const ln_th=mRows.filter(r=>r.brand==='THE HOA').reduce((s,r)=>s+(r.lnThuc||0),0);
+  // Lợi nhuận — trước giảm giá, tổng DT (không trừ VD ĐQ/HT)
+  const ln_pt=mRows.filter(r=>r.brand==='PHÚC TEA').reduce((s,r)=>s+(r.lnTruocGG||0),0);
+  const ln_th=mRows.filter(r=>r.brand==='THE HOA').reduce((s,r)=>s+(r.lnTruocGG||0),0);
   setTx('ovLnPT',ln_pt?fmtB(ln_pt):'–');
   setTx('ovLnTH',ln_th?fmtB(ln_th):'–');
   setTx('ovLnTotal',fmtB(ln_pt+ln_th));
 
-  // TSLN = LN / DT Chuỗi; TH target từ sheet, mặc định 23%
+  // TSLN = LN trước GG / DT Tổng; TH target từ sheet, mặc định 23%
   const tslnKH_pt=_readKH('tsln_kh',_selM);
   const tslnKH_th=_readKH('tsln_kh_th',_selM)??23;
   const tslnKH_tot=tslnKH_pt!=null?(tslnKH_pt+tslnKH_th)/2:null;
-  const tsln_pt=dtBH_pt>0?ln_pt/dtBH_pt*100:null;
-  const tsln_th=dtBH_th>0?ln_th/dtBH_th*100:null;
+  const tsln_pt=dtTong_pt>0?ln_pt/dtTong_pt*100:null;
+  const tsln_th=dtTong_th>0?ln_th/dtTong_th*100:null;
   const tsln_tot=(tsln_pt!=null&&tsln_th!=null)?(tsln_pt+tsln_th)/2:null;
   setTx('ovTslnKhPT',tslnKH_pt!=null?tslnKH_pt.toFixed(1)+'%':'–');
   setTx('ovTslnKhTH',tslnKH_th.toFixed(1)+'%');
