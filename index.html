@@ -277,7 +277,7 @@ tr:last-child td{border-bottom:none}
     <div class="kc gr"><div class="klbl">Doanh Thu</div><div class="kval" id="k0">–</div><div id="k0b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k0s"></div></div>
     <div class="kc go"><div class="klbl">Số Lượng Bán</div><div class="kval" id="k1">–</div><div id="k1b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k1s"></div></div>
     <div class="kc bl"><div class="klbl">LN Sau Giảm Giá</div><div class="kval" id="k2">–</div><div id="k2b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k2s"></div><div class="ksub" id="k2t" style="color:#f0a500;font-size:10px"></div></div>
-    <div class="kc gr"><div class="klbl">Biên LN Sau GG</div><div class="kval" id="k3">–</div><div id="k3b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k3s">TSLN sau chiết khấu</div><div class="ksub" id="k3t" style="color:#f0a500;font-size:10px"></div></div>
+    <div class="kc gr"><div class="klbl">Biên LN Trước GG</div><div class="kval" id="k3">–</div><div id="k3b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k3s">TSLN sau chiết khấu</div><div class="ksub" id="k3t" style="color:#f0a500;font-size:10px"></div></div>
     <div class="kc rd"><div class="klbl">Giảm Giá</div><div class="kval" id="k4">–</div><div id="k4b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k4s"></div></div>
     <div class="kc bl"><div class="klbl">Cửa Hàng HĐ</div><div class="kval" id="k5">–</div><div id="k5b" class="kbadge kb-x" style="display:none"></div><div class="ksub" id="k5s"></div></div>
   </div>
@@ -2155,13 +2155,13 @@ function renderKPI(){
     k2s.innerHTML=`${MN[lm]} ${arrow(cL,pL)} so với ${MN[pm]}`;
   }
   k0.innerHTML=fmtB(dt);k1.innerHTML=fmt(Math.round(sl));k2.innerHTML=fmtB(ln);
-  k3.innerHTML=pct(mg);k4.innerHTML=fmtB(gg);k5.innerHTML=ch+' CH';
-  k3.style.color=mg>=.3?'#2d9e5f':mg>=.2?'#d69e2e':'#e53e3e';
-  // Sub-text: LN trước GG & Biên trước GG
+  k3.innerHTML=pct(mgTruoc);k4.innerHTML=fmtB(gg);k5.innerHTML=ch+' CH';
+  k3.style.color=mgTruoc>=.3?'#2d9e5f':mgTruoc>=.2?'#d69e2e':'#e53e3e';
+  // Sub-text: LN trước GG & Biên sau GG
   const k2t=document.getElementById('k2t');
   if(k2t) k2t.innerHTML=`Trước GG: <b>${fmtB(lnTruoc)}</b>`;
   const k3t=document.getElementById('k3t');
-  if(k3t){k3t.innerHTML=`Trước GG: <b>${pct(mgTruoc)}</b>`;}
+  if(k3t){k3t.innerHTML=`Sau GG: <b>${pct(mg)}</b>`;}
   renderOvAlerts();
   // --- Badges ---
   const _selM=parseInt(document.getElementById('fMonth')?.value||0);
