@@ -1854,8 +1854,9 @@ async function fetchSalesFromSheet(){
       const rows=parseSalesCSV(text);
       if(rows.length<2){console.info(`Tab ${year}: rỗng`);continue;}
 
-      // Map header
+      // Map header — bỏ qua cột trùng tên (giữ lần xuất hiện đầu tiên)
       const headers=rows[0].map(h=>SALES_COL_MAP[h.trim()]||SALES_COL_MAP[h.trim().toUpperCase()]||null);
+      {const seen=new Set();headers.forEach((f,i)=>{if(!f)return;if(seen.has(f))headers[i]=null;else seen.add(f);});}
       if(!headers.some(Boolean)){console.warn(`Tab ${year}: không nhận ra cột`,rows[0]);continue;}
 
       let cnt=0;
