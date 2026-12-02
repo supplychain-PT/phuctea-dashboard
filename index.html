@@ -1875,6 +1875,9 @@ async function fetchSalesFromSheet(){
           }
         });
         if(obj.maHang){
+          // Nếu cột THÁNG bị null, suy ra từ ngay
+          if((!obj.thang||isNaN(obj.thang))&&obj.ngay&&obj.ngay.length>=7)
+            obj.thang=parseInt(obj.ngay.slice(5,7),10);
           // LN trước GG = thành tiền - giá vốn
           obj.lnTruocGG=(obj.thanhTien||0)-(obj.tongGiaVon||0);
           // LN sau GG = tổng thành tiền - giá vốn  (thực tế sau chiết khấu)
