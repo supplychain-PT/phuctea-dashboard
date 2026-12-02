@@ -1773,6 +1773,7 @@ const SALES_YEARS = [2025, 2026];
 // Mapping cột thực tế trong Sheet → field JS
 const SALES_COL_MAP = {
   'PHÂN LOẠI HÀNG HOÁ':      'loaiHang',   // VL ĐỘC QUYỀN, NL ĐỘC QUYỀN...
+  'PHÂN LOẠI CN':            'plCN',        // CN NHÀ = cửa hàng hệ thống
   'PL BÁO CÁO':              'brand',       // PHÚC TEA / THE HOA
   'THÁNG':                   'thang',       // 1–12 (số)
   'NGÀY':                    'ngay',        // dd/MM/yyyy → yyyy-MM-dd
@@ -3988,15 +3989,15 @@ function renderBOD(){
 
   // ===== CÔNG NỢ CH HỆ THỐNG =====
   document.getElementById('bodCNHTsub').textContent=`Dữ liệu đến ${lastDateStr}`;
-  function isHT(cn){ return CN_HT_STORES.some(s=>(cn||'').toUpperCase().startsWith(s)); }
+  function isHT(r){ return r.plCN==='CN NHÀ'||CN_HT_STORES.some(s=>(r.chiNhanh||'').toUpperCase().startsWith(s)); }
   // Tổng tháng & năm
-  const ht_cn_m = data2026.filter(r=>r.thang===lastMonth&&isHT(r.chiNhanh)).reduce((s,r)=>s+(r.tongThanhTien||0),0);
-  const ht_cn_y = data2026.filter(r=>isHT(r.chiNhanh)).reduce((s,r)=>s+(r.tongThanhTien||0),0);
+  const ht_cn_m = data2026.filter(r=>r.thang===lastMonth&&isHT(r)).reduce((s,r)=>s+(r.tongThanhTien||0),0);
+  const ht_cn_y = data2026.filter(r=>isHT(r)).reduce((s,r)=>s+(r.tongThanhTien||0),0);
   // Từng CH: tháng + năm
   const htStoreMap={};
   CN_HT_STORES.forEach(code=>{ htStoreMap[code]={m:0,y:0,name:''}; });
   data2026.forEach(r=>{
-    if(!isHT(r.chiNhanh)) return;
+    if(!isHT(r)) return;
     const code=CN_HT_STORES.find(s=>(r.chiNhanh||'').toUpperCase().startsWith(s));
     if(!code) return;
     const v=r.tongThanhTien||0;
