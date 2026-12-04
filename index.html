@@ -2066,8 +2066,7 @@ function applyCNToKPI(){
 setInterval(fetchCNFromSheet, 5*60*1000);
 
 async function fetchMucTieu2026(){
-  const GID='1239197821';
-  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/export?format=csv&gid=${GID}`;
+  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/gviz/tq?tqx=out:csv&sheet=M%E1%BB%A4C%20TI%C3%8AU%202026&_t=${Date.now()}`;
   try{
     const resp=await fetch(url);if(!resp.ok)throw new Error('HTTP '+resp.status);
     const text=await resp.text();
@@ -2097,8 +2096,7 @@ setInterval(fetchMucTieu2026,5*60*1000);
 let _nccData=[];  // [{ngay,higo,thaiSon}]
 let _nccTT=[];    // [{ngay,ncc,soTien}]
 async function fetchNccDebt(){
-  const GID='158390075';
-  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/export?format=csv&gid=${GID}`;
+  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/gviz/tq?tqx=out:csv&sheet=C%C3%94NG%20N%E1%BB%A2%20NCC&_t=${Date.now()}`;
   try{
     const resp=await fetch(url);if(!resp.ok)throw new Error('HTTP '+resp.status);
     const text=await resp.text();
@@ -5086,7 +5084,7 @@ async function fetchKPIFromSheet(){
   if(statusEl) statusEl.textContent='⏳ Đang tải từ Google Sheet...';
 
   // Thử gviz endpoint (yêu cầu "Anyone with link")
-  const url=`https://docs.google.com/spreadsheets/d/${GSHEET_ID}/gviz/tq?tqx=out:csv&gid=${GSHEET_GID}`;
+  const url=`https://docs.google.com/spreadsheets/d/${GSHEET_ID}/gviz/tq?tqx=out:csv&sheet=M%E1%BB%A4C%20TI%C3%8AU%202026&_t=${Date.now()}`;
 
   try{
     const resp=await fetch(url,{cache:'no-store'});
