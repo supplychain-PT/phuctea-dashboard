@@ -1767,7 +1767,7 @@ function renderAll(){
 }
 
 // ===== LIVE SALES DATA – GOOGLE SHEETS =====
-const SALES_SHEET_ID = '1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4';
+const SALES_SHEET_ID = '1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw';
 const SALES_YEARS = [2025, 2026];
 
 // Mapping cột thực tế trong Sheet → field JS
@@ -1984,7 +1984,7 @@ const CN_HT_STORES=['PHUCTEA138','PHUCTEACENTER001','THEHOA001','THEHOA002'];
 const CN_HT_NAMES={'PHUCTEA138':'PHUCTEA138 - TRẦN HOÀNG NA CẦN THƠ','PHUCTEACENTER001':'PHUCTEACENTER001 - CẦN THƠ','THEHOA001':'THEHOA001 - TRẦN HOÀNG NA','THEHOA002':'THEHOA002 - TRẦN HƯNG ĐẠO'};
 
 async function fetchCNFromSheet(){
-  const url=`https://docs.google.com/spreadsheets/d/1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4/gviz/tq?tqx=out:csv&sheet=THU%20C%C3%94NG%20N%E1%BB%A2`;
+  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/gviz/tq?tqx=out:csv&sheet=THU%20C%C3%94NG%20N%E1%BB%A2`;
   try{
     const resp=await fetch(url,{cache:'no-store'});
     if(!resp.ok) throw new Error('HTTP '+resp.status);
@@ -2067,7 +2067,7 @@ setInterval(fetchCNFromSheet, 5*60*1000);
 
 async function fetchMucTieu2026(){
   const GID='1239197821';
-  const url=`https://docs.google.com/spreadsheets/d/1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4/export?format=csv&gid=${GID}`;
+  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/export?format=csv&gid=${GID}`;
   try{
     const resp=await fetch(url);if(!resp.ok)throw new Error('HTTP '+resp.status);
     const text=await resp.text();
@@ -2098,7 +2098,7 @@ let _nccData=[];  // [{ngay,higo,thaiSon}]
 let _nccTT=[];    // [{ngay,ncc,soTien}]
 async function fetchNccDebt(){
   const GID='158390075';
-  const url=`https://docs.google.com/spreadsheets/d/1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4/export?format=csv&gid=${GID}`;
+  const url=`https://docs.google.com/spreadsheets/d/1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw/export?format=csv&gid=${GID}`;
   try{
     const resp=await fetch(url);if(!resp.ok)throw new Error('HTTP '+resp.status);
     const text=await resp.text();
@@ -5054,7 +5054,7 @@ function recalcLNHT(){
 }
 
 // ===== GOOGLE SHEET KPI =====
-const GSHEET_ID='1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4';
+const GSHEET_ID='1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw';
 const GSHEET_GID='1239197821';
 let _sheetLoaded=false;
 
@@ -5423,7 +5423,7 @@ function recalcKPI(){
 }
 
 // ===== NỢ XẤU =====
-const CN_SHEET_ID='1DR4q16Whx7QFlw3KIPbtR-6RpbDpwQ1MeOyT3faHnu4';
+const CN_SHEET_ID='1aNNqw4jpsMObhVOelMX2HcNOLiHo2Jy1VdjSyoKZ6tw';
 let _badDebtData=[];
 let _badDebtHeaders=[];
 
