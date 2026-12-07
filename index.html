@@ -3848,7 +3848,11 @@ function renderBOD(){
   const dt_ch_q=dt_pt_q+dt_th_q, dt_ch_y=dt_pt_y+dt_th_y;
   const dtBH_ch_d=dtBH_pt_d+dtBH_th_d, dtBH_ch_m=dtBH_pt_m+dtBH_th_m;
   const dtBH_ch_q=dtBH_pt_q+dtBH_th_q, dtBH_ch_y=dtBH_pt_y+dtBH_th_y;
-  const kh_ch_d=dt_kh_m?dt_kh_m*paceRatio:null;
+  // KH chuỗi = PT + TH (từ MỤC TIÊU 2026); fallback sang dt_kh_m nếu chưa load
+  const dt_kh_ch_m=(dt_kh_pt_m||0)+(dt_kh_th_m||0)||dt_kh_m||null;
+  const dt_kh_ch_q=(dt_kh_pt_q||0)+(dt_kh_th_q||0)||dt_kh_q||null;
+  const dt_kh_ch_y=(dt_kh_pt_y||0)+(dt_kh_th_y||0)||dt_kh_y||null;
+  const kh_ch_d=dt_kh_ch_m?dt_kh_ch_m*paceRatio:null;
   const _bHdr=(label,color,bg)=>`<div style="grid-column:1/-1;background:${bg};color:${color};font-size:11px;font-weight:700;padding:4px 16px;border-bottom:1px solid var(--bdr)">${label}</div>`;
   const _sHdr=t=>`<div style="grid-column:1/-1;padding:3px 16px 3px 24px;font-size:10px;font-weight:600;color:#718096;background:var(--bg-muted,#f7fafc);border-bottom:1px solid var(--bdr)">${t}</div>`;
   document.getElementById('bodDTGrid').innerHTML =
@@ -3859,10 +3863,10 @@ function renderBOD(){
     cell(`Lũy kế Q${Math.ceil(lastMonth/3)}`, dt_ch_q, null, false, '') +
     cell('Lũy kế năm', dt_ch_y, null, false, '') +
     _sHdr('DT BH · trừ VD ĐQ, HT — so sánh KH tỷ lệ') +
-    cell('Trong ngày', dtBH_ch_d, kh_ch_d, false, dt_kh_m?null:'Chưa có KH') +
-    cell(`Lũy kế T${lastMonth}`, dtBH_ch_m, dt_kh_m, false, 'Chưa có KH') +
-    cell(`Lũy kế Q${Math.ceil(lastMonth/3)}`, dtBH_ch_q, dt_kh_q||null, false, '') +
-    cell('Lũy kế năm', dtBH_ch_y, dt_kh_y||null, false, '') +
+    cell('Trong ngày', dtBH_ch_d, kh_ch_d, false, dt_kh_ch_m?null:'Chưa có KH') +
+    cell(`Lũy kế T${lastMonth}`, dtBH_ch_m, dt_kh_ch_m, false, 'Chưa có KH') +
+    cell(`Lũy kế Q${Math.ceil(lastMonth/3)}`, dtBH_ch_q, dt_kh_ch_q||null, false, '') +
+    cell('Lũy kế năm', dtBH_ch_y, dt_kh_ch_y||null, false, '') +
     _bHdr('🍵 PHÚC TEA','#1a6b3c','#f0fff4') +
     _sHdr('DT Tổng (bao gồm VD ĐQ, HT)') +
     cell('Trong ngày', dt_pt_d, null, false, '') +
